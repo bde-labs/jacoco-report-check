@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jacoco-report-check"
+version = "0.1.0"
+description = "Check one saved JaCoCo XML report for the Report 1.1 element shape."
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["jacoco", "coverage", "xml", "dtd", "report", "cli"]
+dependencies = []
+
+[project.scripts]
+jacoco-report-check = "jacoco_report_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/jacoco-report-check"
+Issues = "https://github.com/bde-labs/jacoco-report-check/issues"
