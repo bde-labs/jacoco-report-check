@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN" "report.dtd">
+<report name="demo">
+  <sessioninfo id="s" start="t0" dump="later"/>
+  <package name="demo">
+    <class name="demo/App" sourcefilename="App.java">
+      <method name="run" desc="()V" line="1">
+        <counter type="INSTRUCTION" missed="1" covered="2"/>
+      </method>
+      <counter type="METHOD" missed="0" covered="1"/>
+    </class>
+    <sourcefile name="App.java">
+      <line nr="1" mi="1" ci="2" mb="0" cb="0"/>
+      <counter type="LINE" missed="0" covered="1"/>
+    </sourcefile>
+    <counter type="CLASS" missed="0" covered="1"/>
+  </package>
+  <counter type="CLASS" missed="5" covered="5"/>
+</report>
