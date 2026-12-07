@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+check_result() {
+    expected_status=$1
+    expected_output=$2
+    shift 2
+    status=0
+    output=$(python3 -B -m jacoco_report_check "$@") || status=$?
+    if [ "$status" -ne "$expected_status" ] || [ "$output" != "$expected_output" ]; then
+        printf 'Unexpected result: status %s, output %s\n' "$status" "$output" >&2
+        exit 1
+    fi
+}
+check_result 0 'ok' samples/clean.xml
+check_result 1 'fail: mixed' samples/bad-mixed.xml
+check_result 2 'fail: unreadable' .
+check_result 2 'fail: unreadable' missing-path
